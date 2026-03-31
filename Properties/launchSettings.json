@@ -4,7 +4,7 @@
     "https": {
       "commandName": "Project",
       "dotnetRunMessages": true,
-      "launchBrowser": true,
+      "launchBrowser": false,
       "launchUrl":"https://localhost:2048/swagger/index.html",
       "applicationUrl": "https://localhost:2048;http://localhost:4096",
       "environmentVariables": {

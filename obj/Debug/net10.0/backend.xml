@@ -4,13 +4,19 @@
         <name>backend</name>
     </assembly>
     <members>
-        <member name="M:PokemonController.GetBasicData(System.String,System.String)">
+        <member name="M:PokemonController.GetBasicData(System.String)">
             <summary>
             Obtener la data de un pokemon por su nombre.
             </summary>
-            <param name="name">El nombre del pokemon a buscar, respetando las convenciones de pokeapi</param>
-            <param name="other">Parametro extra de ejemplo lol</param>
+            <param name="name">El nombre del pokemon a buscar, respetando las convenciones de pokeapi</param>    
             <returns>Datos del pokemon en cuestión.</returns>
+        </member>
+        <member name="M:UserController.GetUsersById(System.Int32)">
+            <summary>
+            Obtiene un usuario por su Id
+            </summary>
+            <param name="userId">El id del usuario a obtener</param>
+            <returns>Datos del usuario.</returns>
         </member>
         <member name="T:Program">
             <summary>
