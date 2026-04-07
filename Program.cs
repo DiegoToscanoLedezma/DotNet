@@ -1,3 +1,5 @@
+using backend.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +20,14 @@ builder.Services.AddSwaggerGen(config =>
 
     config.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, "backend.xml"));
 });
+
+//var configuration = new ConfigurationBuilder().AddJsonFile("appSettings.json").Build();
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<EjemplosContext>(options => options.UseSqlServer(connectionString));
+
+Console.WriteLine($"Connection: {connectionString}");
+
+
 
 builder.Services.AddScoped<IPokemonService, PokemonService>();
 builder.Services.AddScoped<IPokemonRepository, PokemonRepository>();
